@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sweet Slice | Cake Shop</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff8f5;
+            color: #2d1b18;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            height: 75px;
+            padding: 0 8%;
+            background: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #e75473;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #2d1b18;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #e75473;
+        }
+
+        .cart-btn {
+            border: none;
+            background: #2d1b18;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 600px;
+            padding: 70px 10%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+
+            background: linear-gradient(
+                135deg,
+                #fff8f5,
+                #ffdce5
+            );
+        }
+
+        .hero-content {
+            max-width: 550px;
+        }
+
+        .tag {
+            color: #e75473;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 {
+            font-size: 65px;
+            line-height: 1.1;
+            margin: 20px 0;
+        }
+
+        .hero h1 span {
+            color: #e75473;
+        }
+
+        .hero p {
+            color: #6d5b56;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .main-btn {
+            display: inline-block;
+            padding: 15px 28px;
+
+            background: #e75473;
+            color: white;
+
+            border-radius: 30px;
+            text-decoration: none;
+        }
+
+        /* HERO CAKE */
+
+        .hero-cake {
+            position: relative;
+        }
+
+        .cake-circle {
+            width: 350px;
+            height: 350px;
+
+            background: #ffb8c8;
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            animation: floatCake 3s ease-in-out infinite;
+        }
+
+        .big-cake {
+            font-size: 180px;
+        }
+
+        @keyframes floatCake {
+
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+
+        }
+
+        /* STATS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+
+            background: #2d1b18;
+            color: white;
+
+            padding: 45px 10%;
+            text-align: center;
+        }
+
+        .stats h2 {
+            color: #ff9bb0;
+            margin-bottom: 8px;
+        }
+
+        .stats p {
+            font-size: 13px;
+        }
+
+        /* CAKES */
+
+        .cakes {
+            padding: 90px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title p {
+            color: #e75473;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            margin-top: 12px;
+        }
+
+        .section-title span {
+            color: #e75473;
+        }
+
+        /* FILTER */
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            border: none;
+            background: #f3e4e0;
+
+            padding: 10px 20px;
+            border-radius: 25px;
+
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: #e75473;
+            color: white;
+        }
+
+        /* CAKE GRID */
+
+        .cake-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .cake-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+
+            transition: 0.3s;
+        }
+
+        .cake-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .cake-image {
+            height: 210px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 90px;
+        }
+
+        .chocolate {
+            background: #dfb7aa;
+        }
+
+        .strawberry {
+            background: #ffd1dc;
+        }
+
+        .mango {
+            background: #ffe7a3;
+        }
+
+        .birthday {
+            background: #cfe7ff;
+        }
+
+        .royal {
+            background: #e2d4f5;
+        }
+
+        .coffee {
+            background: #d9c0ad;
+        }
+
+        .cake-info {
+            padding: 20px;
+        }
+
+        .cake-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .cake-info p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .cake-bottom {
+            margin-top: 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .price {
+            color: #e75473;
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .add-btn {
+            border: none;
+            background: #2d1b18;
+            color: white;
+
+            padding: 10px 16px;
+            border-radius: 8px;
+
+            cursor: pointer;
+        }
+
+        /* ABOUT */
+
+        .about {
+            padding: 90px 15%;
+            text-align: center;
+
+            background: #2d1b18;
+            color: white;
+        }
+
+        .about h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .about h2 span {
+            color: #ff94ab;
+        }
+
+        .about p {
+            max-width: 700px;
+            margin: auto;
+            line-height: 1.8;
+            color: #e0d3cf;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #160d0b;
+            color: white;
+
+            text-align: center;
+            padding: 35px;
+        }
+
+        footer span {
+            color: #e75473;
+        }
+
+        footer p {
+            margin-top: 10px;
+            color: #b9aaa5;
+            font-size: 13px;
+        }
+
+        /* CART */
+
+        .cart {
+            position: fixed;
+
+            top: 0;
+            right: -400px;
+
+            width: 370px;
+            max-width: 100%;
+
+            height: 100vh;
+
+            background: white;
+
+            z-index: 1000;
+
+            padding: 25px;
+
+            transition: 0.3s;
+
+            display: flex;
+            flex-direction: column;
+
+            box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+        }
+
+        .cart.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-cart {
+            border: none;
+            background: none;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        #cart-items {
+            flex: 1;
+            margin-top: 30px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .remove-btn {
+            border: none;
+            background: #e75473;
+            color: white;
+
+            width: 30px;
+            height: 30px;
+
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .cart-footer {
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-top: 15px;
+
+            padding: 14px;
+
+            border: none;
+            background: #e75473;
+            color: white;
+
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        /* NOTIFICATION */
+
+        .notification {
+            position: fixed;
+
+            bottom: 30px;
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            background: #2d1b18;
+            color: white;
+
+            padding: 15px 25px;
+
+            border-radius: 30px;
+
+            z-index: 2000;
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 800px) {
+
+            nav ul {
+                display: none;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .cake-circle {
+                width: 280px;
+                height: 280px;
+            }
+
+            .big-cake {
+                font-size: 140px;
+            }
+
+            .cake-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <nav>
+
+        <div class="logo">
+            Sweet<span>Slice</span> 🍰
+        </div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#cakes">Cakes</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+
+        <button class="cart-btn" onclick="openCart()">
+            🛒 <span id="cart-count">0</span>
+        </button>
+
+    </nav>
+
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="tag">
+                HANDMADE WITH LOVE
+            </p>
+
+            <h1>
+                Life is better<br>
+                with <span>Cake.</span>
+            </h1>
+
+            <p>
+                Freshly baked cakes made with premium
+                ingredients for your sweetest moments.
+            </p>
+
+            <a href="#cakes" class="main-btn">
+                Explore Cakes →
+            </a>
+
+        </div>
+
+        <div class="hero-cake">
+
+            <div class="cake-circle">
+                <div class="big-cake">🎂</div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="stats">
+
+        <div>
+            <h2>10K+</h2>
+            <p>Happy Customers</p>
+        </div>
+
+        <div>
+            <h2>50+</h2>
+            <p>Cake Flavours</p>
+        </div>
+
+        <div>
+            <h2>100%</h2>
+            <p>Fresh Ingredients</p>
+        </div>
+
+        <div>
+            <h2>4.9 ★</h2>
+            <p>Customer Rating</p>
+        </div>
+
+    </section>
+
+
+    <section class="cakes" id="cakes">
+
+        <div class="section-title">
+
+            <p>OUR COLLECTION</p>
+
+            <h2>
+                Choose Your <span>Favourite Cake</span>
+            </h2>
+
+        </div>
+
+
+        <div class="filters">
+
+            <button class="filter-btn active"
+            onclick="filterCakes('all', this)">
+                All
+            </button>
+
+            <button class="filter-btn"
+            onclick="filterCakes('choco', this)">
+                Chocolate
+            </button>
+
+            <button class="filter-btn"
+            onclick="filterCakes('fruit', this)">
+                Fruit
+            </button>
+
+            <button class="filter-btn"
+            onclick="filterCakes('special', this)">
+                Special
+            </button>
+
+        </div>
+
+
+        <div class="cake-grid">
+
+
+            <div class="cake-card choco">
+
+                <div class="cake-image chocolate">
+                    🍫
+                </div>
+
+                <div class="cake-info">
+
+                    <h3>Midnight Chocolate</h3>
+
+                    <p>
+                        Rich chocolate cake with smooth ganache.
+                    </p>
+
+                    <div class="cake-bottom">
+
+                        <span class="price">₹699</span>
+
+                        <button class="add-btn"
+                        onclick="addToCart('Midnight Chocolate', 699)">
+                            Add +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="cake-card fruit">
+
+                <div class="cake-image strawberry">
+                    🍓
+                </div>
+
+                <div class="cake-info">
+
+                    <h3>Strawberry Dream</h3>
+
+                    <p>
+                        Vanilla sponge with fresh strawberries.
+                    </p>
+
+                    <div class="cake-bottom">
+
+                        <span class="price">₹749</span>
+
+                        <button class="add-btn"
+                        onclick="addToCart('Strawberry Dream', 749)">
+                            Add +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="cake-card choco">
+
+                <div class="cake-image coffee">
+                    🍰
+                </div>
+
+                <div class="cake-info">
+
+                    <h3>Choco Lava</h3>
+
+                    <p>
+                        Warm chocolate cake with molten centre.
+                    </p>
+
+                    <div class="cake-bottom">
+
+                        <span class="price">₹649</span>
+
+                        <button class="add-btn"
+                        onclick="addToCart('Choco Lava', 649)">
+                            Add +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="cake-card fruit">
+
+                <div class="cake-image mango">
+                    🥭
+                </div>
+
+                <div class="cake-info">
+
+                    <h3>Mango Bliss</h3>
+
+                    <p>
+                        Creamy mango layers with soft sponge.
+                    </p>
+
+                    <div class="cake-bottom">
+
+                        <span class="price">₹699</span>
+
+                        <button class="add-btn"
+                        onclick="addToCart('Mango Bliss', 699)">
+                            Add +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="cake-card special">
+
+                <div class="cake-image birthday">
+                    🎉
+                </div>
+
+                <div class="cake-info">
+
+                    <h3>Birthday Blast</h3>
+
+                    <p>
+                        A colourful cake for celebrations.
+                    </p>
+
+                    <div class="cake-bottom">
+
+                        <span class="price">₹899</span>
+
+                        <button class="add-btn"
+                        onclick="addToCart('Birthday Blast', 899)">
+                            Add +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="cake-card special">
+
+                <div class="cake-image royal">
+                    👑
+                </div>
+
+                <div class="cake-info">
+
+                    <h3>Royal Velvet</h3>
+
+                    <p>
+                        A premium cake for unforgettable moments.
+                    </p>
+
+                    <div class="cake-bottom">
+
+                        <span class="price">₹999</span>
+
+                        <button class="add-btn"
+                        onclick="addToCart('Royal Velvet', 999)">
+                            Add +
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="about" id="about">
+
+        <h2>
+            We bake memories, <span>not just cakes.</span>
+        </h2>
+
+        <p>
+            Every SweetSlice cake is made fresh with
+            quality ingredients and a lot of love.
+            Birthdays, anniversaries or simple sweet cravings —
+            every moment deserves a delicious cake.
+        </p>
+
+    </section>
+
+
+    <footer>
+
+        <h2>
+            Sweet<span>Slice</span> 🍰
+        </h2>
+
+        <p>
+            Freshly baked happiness every day.
+        </p>
+
+        <p>
+            © 2026 SweetSlice Cake Shop
+        </p>
+
+    </footer>
+
+
+    <!-- CART -->
+
+    <div class="cart" id="cart">
+
+        <div class="cart-header">
+
+            <h2>Your Cart 🍰</h2>
+
+            <button class="close-cart"
+            onclick="closeCart()">
+                ×
+            </button>
+
+        </div>
+
+        <div id="cart-items">
+
+            <p>Your cart is empty.</p>
+
+        </div>
+
+        <div class="cart-footer">
+
+            <h3>
+                Total: ₹<span id="total">0</span>
+            </h3>
+
+            <button class="checkout-btn"
+            onclick="checkout()">
+                Checkout →
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        let cart = [];
+
+
+        function addToCart(name, price) {
+
+            cart.push({
+                name: name,
+                price: price
+            });
+
+            updateCart();
+
+            showMessage(name + " added to cart 🍰");
+
+        }
+
+
+        function updateCart() {
+
+            const cartItems =
+                document.getElementById("cart-items");
+
+            const cartCount =
+                document.getElementById("cart-count");
+
+            const total =
+                document.getElementById("total");
+
+
+            cartCount.textContent = cart.length;
+
+
+            if (cart.length === 0) {
+
+                cartItems.innerHTML =
+                    "<p>Your cart is empty.</p>";
+
+                total.textContent = "0";
+
+                return;
+            }
+
+
+            cartItems.innerHTML = "";
+
+            let totalPrice = 0;
+
+
+            cart.forEach(function(item, index) {
+
+                totalPrice += item.price;
+
+                cartItems.innerHTML +=
+                `
+                <div class="cart-item">
+
+                    <div>
+                        <strong>${item.name}</strong>
+                        <p>₹${item.price}</p>
+                    </div>
+
+                    <button class="remove-btn"
+                    onclick="removeItem(${index})">
+                        ×
+                    </button>
+
+                </div>
+                `;
+
+            });
+
+
+            total.textContent = totalPrice;
+
+        }
+
+
+        function removeItem(index) {
+
+            cart.splice(index, 1);
+
+            updateCart();
+
+        }
+
+
+        function openCart() {
+
+            document
+                .getElementById("cart")
+                .classList
+                .add("active");
+
+        }
+
+
+        function closeCart() {
+
+            document
+                .getElementById("cart")
+                .classList
+                .remove("active");
+
+        }
+
+
+        function filterCakes(category, button) {
+
+            const cakes =
+                document.querySelectorAll(".cake-card");
+
+            const buttons =
+                document.querySelectorAll(".filter-btn");
+
+
+            buttons.forEach(function(btn) {
+
+                btn.classList.remove("active");
+
+            });
+
+
+            button.classList.add("active");
+
+
+            cakes.forEach(function(cake) {
+
+                if (
+                    category === "all" ||
+                    cake.classList.contains(category)
+                ) {
+
+                    cake.style.display = "block";
+
+                } else {
+
+                    cake.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+
+        function checkout() {
+
+            if (cart.length === 0) {
+
+                showMessage("Your cart is empty 😢");
+
+                return;
+
+            }
+
+
+            showMessage(
+                "🎉 Order placed successfully!"
+            );
+
+            cart = [];
+
+            updateCart();
+
+            setTimeout(closeCart, 1000);
+
+        }
+
+
+        function showMessage(message) {
+
+            const old =
+                document.querySelector(".notification");
+
+            if (old) {
+                old.remove();
+            }
+
+
+            const notification =
+                document.createElement("div");
+
+            notification.className =
+                "notification";
+
+            notification.textContent =
+                message;
+
+            document.body.appendChild(
+                notification
+            );
+
+
+            setTimeout(function() {
+
+                notification.remove();
+
+            }, 2500);
+
+        }
+
+    </script>
+
+</body>
+</html>
