@@ -1,5 +1,3 @@
-Day 3
-
 
 pipeline {
     agent any
@@ -15,7 +13,7 @@ pipeline {
         stage('Clone Code') {
             steps {
                 git branch: 'main',
-                    url: 'https://github.com/yourrepo'
+                    url: 'https://github.com/krishnan-04/chatrge-pro.git'
             }
         }
 
